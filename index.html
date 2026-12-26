@@ -53,8 +53,21 @@ nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .cof svg{width:20px;height:20px}
 @media(max-width:760px){nav{order:3;width:100%}.bar .cof span{display:none}.bar .cof{padding:0 12px}}
 
-/* hero */
-.hero{background:linear-gradient(180deg,var(--top) 0%,#0b2149 55%,var(--deep) 100%);position:relative;padding-top:clamp(24px,4vw,56px)}
+/* supporters ribbon */
+.thx{background:#071328;border-bottom:1px solid var(--line);display:flex;align-items:center;font-size:15px;overflow:hidden}
+.thx[hidden]{display:none}
+.thx-l{flex:none;display:flex;align-items:center;gap:8px;padding:9px 16px 9px max(5vw,16px);color:var(--coffee);font-weight:600;background:#071328;position:relative;z-index:1;box-shadow:12px 0 14px #071328}
+.thx-l svg{width:18px;height:18px}
+.thx-run{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent)}
+.thx-track{display:flex;width:max-content;animation:thx var(--thx-s,40s) linear infinite}
+.thx:hover .thx-track,.thx:focus-within .thx-track{animation-play-state:paused}
+.thx-track ul{display:flex;margin:0;padding:0 0 0 28px;list-style:none;gap:28px}
+.thx-track li{white-space:nowrap;color:var(--ink)}
+.thx-track li small{color:var(--muted);margin-left:6px}
+@keyframes thx{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.thx-track{animation:none}.thx-run{overflow-x:auto}.thx-track ul+ul{display:none}}
+
+/* hero */.hero{background:linear-gradient(180deg,var(--top) 0%,#0b2149 55%,var(--deep) 100%);position:relative;padding-top:clamp(24px,4vw,56px)}
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1;padding-bottom:clamp(70px,9vw,130px)}
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 .kick{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:600;margin-bottom:16px}
@@ -146,6 +159,11 @@ footer p{max-width:46em}
   <a class="btn cof" href="https://buymeacoffee.com/sandermoks" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" fill="currentColor"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3c0 1.2 1 1.2 1 2.4M11.5 3c0 1.2 1 1.2 1 2.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span data-t="coffee">Buy me a coffee</span></a>
  </div>
 </header>
+
+<div class="thx" id="thx" hidden>
+ <span class="thx-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" fill="currentColor"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-t="thx">Thanks for the coffee</span></span>
+ <div class="thx-run"><div class="thx-track" id="thx-track"></div></div>
+</div>
 
 <section class="hero" id="top">
  <div class="wrap hgrid">
@@ -254,7 +272,7 @@ f1:"Roads and heights: open data of the Estonian Land and Spatial Development Bo
 f2:"Assetto Corsa Rally and car names belong to their owners. This is a fan-made page, not connected to the game's makers.",
 all:"All",climb:"climb",gravel:"gravel",ice:"ice",iceChip:"Ice stage",build:"Coming first",later:"Coming soon",ready:"Ready",dl:"Download",soon:"Soon",
 firstNote:"The first stage to be released. The download button appears here when Ridala is ready.",
-carSub:"Rally car, built from scratch",carState:"In progress"},
+thx:"Thanks for the coffee",carSub:"Rally car, built from scratch",carState:"In progress"},
 et:{tag:"Katsed ja autod ACR-ile",nStages:"Katsed",nCars:"Autod",nInstall:"Paigaldus",nSupport:"Toeta",coffee:"Osta mulle kohvi",
 kick:"Eesti · Assetto Corsa Rally",h1:"Eesti kruusakatsed, tasuta allalaadimiseks",
 lead:"Päris Eesti teed, ehitatud käsitsi Maa- ja Ruumiameti kaartide järgi: rohi, metsad ja pealtvaatajad. Kõik katsed on tasuta.",
@@ -269,7 +287,7 @@ f1:"Teed ja kõrgused: Maa- ja Ruumiameti avaandmed.",
 f2:"Assetto Corsa Rally ja autode nimed kuuluvad nende omanikele. See on fänni tehtud leht, mängu tegijatega seotud ei ole.",
 all:"Kõik",climb:"tõusu",gravel:"kruus",ice:"jää",iceChip:"Jäärada",build:"Tulemas esimesena",later:"Varsti saadaval",ready:"Valmis",dl:"Laadi alla",soon:"Varsti",
 firstNote:"Esimene katse, mis välja tuleb. Allalaadimise nupp ilmub siia, kui Ridala on valmis.",
-carSub:"Rallyauto, tehtud nullist",carState:"Ehitamisel"}
+thx:"Aitäh kohvi eest",carSub:"Rallyauto, tehtud nullist",carState:"Ehitamisel"}
 };
 const SER={vd:"Valge Daami Ralli",vd97:"Valge Daami Ralli 1997",re:"Rally Estonia 2026",ee:"Estonia"};
 // Kui katse ZIP on GitHubi Releases'is, lisa katse reale: dl:"<faili link>", mb:<suurus MB>, v:"v1.0".
@@ -344,6 +362,18 @@ function apply(){
 $("l-et").addEventListener("click",()=>{lang="et";try{localStorage.setItem("acr-lang",lang)}catch(e){}apply()});
 $("l-en").addEventListener("click",()=>{lang="en";try{localStorage.setItem("acr-lang",lang)}catch(e){}apply()});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;chips();stages()});
+// Toetajad: toetajad.json = [{"n":"Nimi","k":3}, ...] (k = kohvide arv). Riba on peidus, kuni nimekiri on tühi.
+function thanks(list){
+ const L=(Array.isArray(list)?list:[]).filter(x=>x&&typeof x.n==="string"&&x.n.trim());
+ if(!L.length){$("thx").hidden=true;return}
+ const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const li=L.map(x=>`<li>${esc(x.n.trim().slice(0,40))}${x.k>1?`<small>☕ × ${x.k|0}</small>`:"<small>☕</small>"}</li>`).join("");
+ let ul=li; while(ul.split("<li>").length-1<12&&L.length<12)ul+=li;
+ $("thx-track").innerHTML=`<ul>${ul}</ul><ul aria-hidden="true">${ul}</ul>`;
+ $("thx-track").style.setProperty("--thx-s",Math.max(25,(ul.split("<li>").length-1)*4)+"s");
+ $("thx").hidden=false;
+}
+fetch("toetajad.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(thanks).catch(()=>thanks([]));
 trees();apply();
 }
 </script>
