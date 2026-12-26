@@ -272,14 +272,14 @@ f1:"Roads and heights: open data of the Estonian Land and Spatial Development Bo
 f2:"Assetto Corsa Rally and car names belong to their owners. This is a fan-made page, not connected to the game's makers.",
 all:"All",climb:"climb",gravel:"gravel",ice:"ice",iceChip:"Ice stage",build:"Coming first",later:"Coming soon",ready:"Ready",dl:"Download",soon:"Soon",
 firstNote:"The first stage to be released. The download button appears here when Ridala is ready.",
-thx:"Thanks for the coffee",carSub:"Rally car, built from scratch",carState:"In progress"},
+thx:"Thanks for the coffee",carSub:"Still being built"},
 et:{tag:"Katsed ja autod ACR-ile",nStages:"Katsed",nCars:"Autod",nInstall:"Paigaldus",nSupport:"Toeta",coffee:"Osta mulle kohvi",
 kick:"Eesti · Assetto Corsa Rally",h1:"Eesti kruusakatsed, tasuta allalaadimiseks",
 lead:"Päris Eesti teed, ehitatud käsitsi Maa- ja Ruumiameti kaartide järgi: rohi, metsad ja pealtvaatajad. Kõik katsed on tasuta.",
 sN:"katset",sKm:"kruusa",sCars:"autot tulemas",see:"Vaata katseid",seeSup:"Toeta tööd",
 next:"Nüüd saadaval: SS Ridala ja Haapsalu jäärada",
 h2s:"Katsed",ps:"Iga katse on üks ZIP-fail koos paigaldajaga. Pikkus on mõõdetud teel, stardist finišini.",
-h2c:"Autod",pc:"Nullist tehtud rallyautod. Allalaadimine tuleb, kui autod on valmis.",
+h2c:"Autod",pc:"Nullist tehtud ralliautod. Allalaadimine tuleb, kui autod on valmis.",
 h2i:"Paigaldus kolme sammuga",i1:"Laadi alla",i1p:"Vali katse ja laadi selle ZIP-fail alla.",i2:"Paigalda",i2p:"Paki lahti ja käivita paigaldaja. See leiab mängu kausta ise.",i3:"Sõida",i3p:"Ava mäng. Katse on menüüs oma ralli all, näiteks Valge Daami Ralli.",
 req:"Muud pole vaja paigaldada: paigaldaja toob kõik, mis katsel vaja. Võid paigaldada mitu katset, neil on ühine menüü.",h2sup:"Kõik siin on tasuta",
 psup:"Iga katse on tunde ja tunde tööd: kaardid, kõrgused, rohi, puud, kaardilugeja ja proovisõidud. Kui sõit meeldis ja tahad aitäh öelda, võid mulle kohvi välja teha. Kohustust pole.",
@@ -287,7 +287,7 @@ f1:"Teed ja kõrgused: Maa- ja Ruumiameti avaandmed.",
 f2:"Assetto Corsa Rally ja autode nimed kuuluvad nende omanikele. See on fänni tehtud leht, mängu tegijatega seotud ei ole.",
 all:"Kõik",climb:"tõusu",gravel:"kruus",ice:"jää",iceChip:"Jäärada",build:"Tulemas esimesena",later:"Varsti saadaval",ready:"Valmis",dl:"Laadi alla",soon:"Varsti",
 firstNote:"Esimene katse, mis välja tuleb. Allalaadimise nupp ilmub siia, kui Ridala on valmis.",
-thx:"Aitäh kohvi eest",carSub:"Rallyauto, tehtud nullist",carState:"Ehitamisel"}
+thx:"Aitäh kohvi eest",carSub:"Veel ehitamisel"}
 };
 const SER={vd:"Valge Daami Ralli",vd97:"Valge Daami Ralli 1997",re:"Rally Estonia 2026",ee:"Estonia"};
 // Kui katse ZIP on GitHubi Releases'is, lisa katse reale: dl:"<faili link>", mb:<suurus MB>, v:"v1.0".
@@ -342,7 +342,7 @@ function stages(){
 }
 function cars(){
  const t=T[lang];
- $("cgrid").innerHTML=C.map(c=>`<article class="car"><img src="img/${c.img}.webp" alt="${c.n}" loading="lazy" width="1000" height="572"><div class="body"><h3>${c.n}</h3><p>${t.carSub}</p><div class="foot"><span class="tag on">${t.carState}</span><span class="btn ghost" aria-disabled="true">${t.soon}</span></div></div></article>`).join("");
+ $("cgrid").innerHTML=C.map(c=>`<article class="car"><img src="img/${c.img}.webp" alt="${c.n}" loading="lazy" width="1000" height="572"><div class="body"><h3>${c.n}</h3><p>${t.carSub}</p><div class="foot"><span></span><span class="btn ghost" aria-disabled="true">${t.soon}</span></div></div></article>`).join("");
 }
 function trees(){
  let s=7,p="";const r=()=>(s=(s*9301+49297)%233280)/233280;
