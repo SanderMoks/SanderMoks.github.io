@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eesti rallikatsed ACR-ile</title>
+<meta name="description" content="Free Estonian gravel rally stages for Assetto Corsa Rally, built on real Estonian roads. Tasuta Eesti kruusakatsed Assetto Corsa Rallile.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23fff'/%3E%3Crect width='3' height='1.333' fill='%23000'/%3E%3Crect width='3' height='.667' fill='%230072ce'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A website draft for downloading free Estonian rally stages and cars for Assetto Corsa Rally. Visitors browse stage cards with loading-screen pictures, lengths and series, filter by rally, read install steps and can buy the author a coffee. Night-blue design with a gold route line and forest silhouettes, in English and Estonian. Similar to a mod download page or a sim racing mod portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--top:#0d2a5a;--deep:#0a1830;--forest:#081210;--card:#10264a;--card2:#0c1d3a;--ink:#eef2f8;--muted:#a7b6cc;--gold:#f2b84b;--green:#3ccf6e;--red:#e5484d;--coffee:#ffdd00;--line:rgba(255,255,255,.13)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px)}
+h2{font-size:clamp(32px,3.6vw,44px)}
+h3{font-size:28px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,80px)}
+.flag{display:inline-grid;grid-template-rows:1fr 1fr 1fr;width:30px;height:20px;border-radius:2px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.flag i:nth-child(1){background:#0072ce}.flag i:nth-child(2){background:#000}.flag i:nth-child(3){background:#fff}
+
+/* header */
+header{background:var(--top)}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand b{font:700 24px/1 "Barlow Condensed",sans-serif}
+.brand span{color:var(--muted);font-size:14px}
+@media(max-width:1100px){.brand span{display:none}}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;min-width:44px;min-height:40px;text-align:center;font-weight:600;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.lang button:focus-visible,.btn:focus-visible,.chip:focus-visible,nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.gold{background:var(--gold);color:#1b1305}
+.gold:hover{background:#ffc65c}
+.cof{background:var(--coffee);color:#1b1305}
+.cof:hover{background:#ffe633}
+.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.ghost[aria-disabled=true]{color:var(--muted);cursor:default}
+.cof svg{width:20px;height:20px}
+@media(max-width:760px){nav{order:3;width:100%}.bar .cof span{display:none}.bar .cof{padding:0 12px}}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--top) 0%,#0b2149 55%,var(--deep) 100%);position:relative;padding-top:clamp(24px,4vw,56px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1;padding-bottom:clamp(70px,9vw,130px)}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.kick{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:600;margin-bottom:16px}
+.lead{color:#d4dcea;font-size:18px;max-width:34em;margin-top:18px}
+.stats{display:flex;gap:0;margin-top:28px;flex-wrap:wrap}
+.stats div{padding-right:20px;margin-right:20px;border-right:1px solid var(--line);margin-bottom:10px}
+.stats div:last-child{border:0;margin:0;padding:0}
+.stats b{display:block;font:700 40px/1 "Barlow Condensed",sans-serif}
+.stats span{color:var(--muted);font-size:15px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.shot{position:relative}
+.shot img{border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12);aspect-ratio:16/9;object-fit:cover;width:100%}
+.shot figcaption{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--muted)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(242,184,75,.22);flex:none}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
+.trees{position:absolute;left:0;right:0;bottom:-1px;height:clamp(70px,10vw,140px);width:100%;display:block}
+
+/* stages */
+.stages{background:var(--forest)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.head p{color:var(--muted);max-width:36em;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--gold);color:#1b1305;box-shadow:none}
+.chip small{font-size:13px;opacity:.75}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.card{background:var(--card2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.card.first{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--card)}
+@media(max-width:760px){.card.first{grid-template-columns:minmax(0,1fr)}}
+.card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card.first .body{padding:clamp(20px,3vw,36px);justify-content:center}
+.card.first h3{font-size:clamp(34px,4vw,48px)}
+.ser{color:var(--muted);font-size:15px;display:flex;align-items:center;gap:8px}
+.nums{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.nums b{color:var(--ink);font:700 22px/1 "Barlow Condensed",sans-serif;margin-right:4px}
+.len{height:4px;border-radius:2px;background:rgba(255,255,255,.08)}
+.len i{display:block;height:100%;border-radius:2px;background:var(--gold)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.tag{font-size:14px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+.tag.on{background:rgba(242,184,75,.16);color:var(--gold)}
+
+/* cars */
+.cars{background:linear-gradient(180deg,var(--forest),#0a1622)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.car{background:radial-gradient(120% 90% at 50% 20%,#183766 0%,var(--card2) 70%);border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column}
+.car svg{width:100%;height:auto;display:block;padding:18px 10px 0}
+.car .body{padding:4px 22px 22px;display:flex;flex-direction:column;gap:10px}
+.car p{color:var(--muted)}
+
+/* install */
+.install{background:#0a1622}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:0;margin-top:30px;counter-reset:s}
+.step{padding:22px 24px 24px 0;border-top:3px solid var(--line);position:relative}
+.step:first-child{border-color:var(--gold)}
+.step b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;margin-bottom:8px}
+.step b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1b1305;margin-right:10px;font-size:20px;vertical-align:2px}
+.step p{color:var(--muted)}
+.req{margin-top:26px;color:var(--muted)}
+.req a{color:var(--gold)}
+
+/* support */
+.support{background:var(--top);position:relative;overflow:hidden}
+.sgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:center}
+@media(max-width:800px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.support p{color:#d4dcea;font-size:18px;max-width:34em;margin-top:16px}
+.mug{justify-self:center;width:min(100%,280px)}
+
+footer{background:#060d0b;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding-block:30px}
+footer p{max-width:46em}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><b>Sander Moks</b><span data-t="tag">Stages &amp; cars for ACR</span></a>
+  <nav class="scroll" aria-label="Sections">
+   <a href="#stages" data-t="nStages">Stages</a>
+   <a href="#cars" data-t="nCars">Cars</a>
+   <a href="#install" data-t="nInstall">Install</a>
+   <a href="#support" data-t="nSupport">Support</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+   <button id="l-et" type="button" aria-pressed="false">ET</button>
+   <button id="l-en" type="button" aria-pressed="true">EN</button>
+  </div>
+  <a class="btn cof" href="https://buymeacoffee.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" fill="currentColor"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3c0 1.2 1 1.2 1 2.4M11.5 3c0 1.2 1 1.2 1 2.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span data-t="coffee">Buy me a coffee</span></a>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <div class="wrap hgrid">
+  <div>
+   <div class="kick"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><span data-t="kick">Estonia · Assetto Corsa Rally</span></div>
+   <h1 data-t="h1">Estonian gravel stages, free to download</h1>
+   <p class="lead" data-t="lead">Real Estonian roads, built by hand from Estonian Land and Spatial Development Board maps, with grass, forests and spectators. Every stage is free.</p>
+   <div class="stats">
+    <div><b id="s-n">11</b><span data-t="sN">stages</span></div>
+    <div><b id="s-km">168 km</b><span data-t="sKm">of gravel</span></div>
+    <div><b>2</b><span data-t="sCars">cars on the way</span></div>
+   </div>
+   <div class="acts">
+    <a class="btn gold" href="#stages" data-t="see">See the stages</a>
+    <a class="btn ghost" href="#support" data-t="seeSup">Support the work</a>
+   </div>
+  </div>
+  <figure class="shot" style="margin:0">
+   <img src="img/ridala.jpg" alt="Loading screen of SS Ridala: 5.37 km gravel stage of Valge Daami Ralli, route map and elevation profile" width="1280" height="720">
+   <figcaption><span class="dot" aria-hidden="true"></span><span data-t="next">First release: SS Ridala, now being built</span></figcaption>
+  </figure>
+ </div>
+ <svg class="trees" id="trees" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</section>
+
+<section class="band stages" id="stages">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h2 data-t="h2s">Stages</h2>
+    <p data-t="ps">Each stage comes as one ZIP with an installer. Lengths are measured on the road, start to finish.</p>
+   </div>
+   <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band cars" id="cars">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h2 data-t="h2c">Cars</h2>
+    <p data-t="pc">Rally cars modelled from scratch. Pictures and downloads come when they are ready.</p>
+   </div>
+  </div>
+  <div class="cgrid" id="cgrid"></div>
+ </div>
+</section>
+
+<section class="band install" id="install">
+ <div class="wrap">
+  <h2 data-t="h2i">Install in three steps</h2>
+  <div class="steps">
+   <div class="step"><b data-t="i1">Download</b><p data-t="i1p">Pick a stage and download its ZIP file.</p></div>
+   <div class="step"><b data-t="i2">Install</b><p data-t="i2p">Unzip it and run the installer. It finds the game folder by itself.</p></div>
+   <div class="step"><b data-t="i3">Drive</b><p data-t="i3p">Start the game. The stage is in the Estonia rally list.</p></div>
+  </div>
+  <p class="req"><span data-t="req">Needs UE4SS, the free mod loader:</span> <a href="https://github.com/UE4SS-RE/RE-UE4SS" rel="noopener">github.com/UE4SS-RE/RE-UE4SS</a></p>
+ </div>
+</section>
+
+<section class="band support" id="support">
+ <div class="wrap sgrid">
+  <div>
+   <h2 data-t="h2sup">Everything here is free</h2>
+   <p data-t="psup">Each stage takes many hours: maps, heights, grass, trees, pace notes and test drives. If you enjoyed a drive and want to say thanks, you can buy me a coffee. There is no obligation.</p>
+   <div class="acts"><a class="btn cof" href="https://buymeacoffee.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" fill="currentColor"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 3c0 1.2 1 1.2 1 2.4M11.5 3c0 1.2 1 1.2 1 2.4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span data-t="coffee">Buy me a coffee</span></a></div>
+  </div>
+  <svg class="mug" viewBox="0 0 240 220" aria-hidden="true">
+   <ellipse cx="112" cy="198" rx="92" ry="12" fill="rgba(0,0,0,.35)"/>
+   <path d="M76 30c0 14 14 14 14 28M108 22c0 16 14 16 14 32M140 30c0 14 14 14 14 28" stroke="rgba(255,255,255,.45)" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <path d="M168 96h18a26 26 0 0 1 0 52h-22" fill="none" stroke="#e8c400" stroke-width="16"/>
+   <path d="M40 78h144v62a56 56 0 0 1-56 56H96a56 56 0 0 1-56-56Z" fill="#ffdd00"/>
+   <path d="M128 78h56v62a56 56 0 0 1-56 56Z" fill="#e8c400"/>
+   <path d="M48 86v54a48 48 0 0 0 20 39" stroke="#fff6b0" stroke-width="6" fill="none" stroke-linecap="round"/>
+   <ellipse cx="112" cy="78" rx="72" ry="10" fill="#5a3517"/>
+   <path d="M66 122l20-14 14 10 22-16 18 12 18-6" stroke="#0d2a5a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <circle cx="66" cy="122" r="7" fill="#3ccf6e"/><circle cx="158" cy="108" r="7" fill="#e5484d"/>
+  </svg>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p data-t="f1">Roads and heights: open data of the Estonian Land and Spatial Development Board (Maa- ja Ruumiamet).</p>
+  <p data-t="f2">Assetto Corsa Rally and car names belong to their owners. This is a fan-made page, not connected to the game's makers.</p>
+  <p>© 2026 Sander Moks</p>
+ </div>
+</footer>
+
+<script>
+{
+const T={
+en:{tag:"Stages & cars for ACR",nStages:"Stages",nCars:"Cars",nInstall:"Install",nSupport:"Support",coffee:"Buy me a coffee",
+kick:"Estonia · Assetto Corsa Rally",h1:"Estonian gravel stages, free to download",
+lead:"Real Estonian roads, built by hand from Estonian Land and Spatial Development Board maps, with grass, forests and spectators. Every stage is free.",
+sN:"stages",sKm:"of gravel",sCars:"cars on the way",see:"See the stages",seeSup:"Support the work",
+next:"First release: SS Ridala, now being built",
+h2s:"Stages",ps:"Each stage comes as one ZIP with an installer. Lengths are measured on the road, start to finish.",
+h2c:"Cars",pc:"Rally cars modelled from scratch. Pictures and downloads come when they are ready.",
+h2i:"Install in three steps",i1:"Download",i1p:"Pick a stage and download its ZIP file.",i2:"Install",i2p:"Unzip it and run the installer. It finds the game folder by itself.",i3:"Drive",i3p:"Start the game. The stage is in the Estonia rally list.",
+req:"Needs UE4SS, the free mod loader:",h2sup:"Everything here is free",
+psup:"Each stage takes many hours: maps, heights, grass, trees, pace notes and test drives. If you enjoyed a drive and want to say thanks, you can buy me a coffee. There is no obligation.",
+f1:"Roads and heights: open data of the Estonian Land and Spatial Development Board (Maa- ja Ruumiamet).",
+f2:"Assetto Corsa Rally and car names belong to their owners. This is a fan-made page, not connected to the game's makers.",
+all:"All",climb:"climb",gravel:"gravel",build:"Coming first",later:"Coming soon",ready:"Ready",dl:"Download",soon:"Soon",
+firstNote:"The first stage to be released. The download button appears here when Ridala is ready.",
+carSub:"Rally car, built from scratch",carState:"In progress"},
+et:{tag:"Katsed ja autod ACR-ile",nStages:"Katsed",nCars:"Autod",nInstall:"Paigaldus",nSupport:"Toeta",coffee:"Osta mulle kohvi",
+kick:"Eesti · Assetto Corsa Rally",h1:"Eesti kruusakatsed, tasuta allalaadimiseks",
+lead:"Päris Eesti teed, ehitatud käsitsi Maa- ja Ruumiameti kaartide järgi: rohi, metsad ja pealtvaatajad. Kõik katsed on tasuta.",
+sN:"katset",sKm:"kruusa",sCars:"autot tulemas",see:"Vaata katseid",seeSup:"Toeta tööd",
+next:"Esimesena tuleb SS Ridala, praegu ehitamisel",
+h2s:"Katsed",ps:"Iga katse on üks ZIP-fail koos paigaldajaga. Pikkus on mõõdetud teel, stardist finišini.",
+h2c:"Autod",pc:"Nullist tehtud rallyautod. Pildid ja allalaadimine tulevad, kui autod on valmis.",
+h2i:"Paigaldus kolme sammuga",i1:"Laadi alla",i1p:"Vali katse ja laadi selle ZIP-fail alla.",i2:"Paigalda",i2p:"Paki lahti ja käivita paigaldaja. See leiab mängu kausta ise.",i3:"Sõida",i3p:"Ava mäng. Katse on Eesti rallide nimekirjas.",
+req:"Vaja on UE4SS-i, tasuta modilaadijat:",h2sup:"Kõik siin on tasuta",
+psup:"Iga katse on tunde ja tunde tööd: kaardid, kõrgused, rohi, puud, kaardilugeja ja proovisõidud. Kui sõit meeldis ja tahad aitäh öelda, võid mulle kohvi välja teha. Kohustust pole.",
+f1:"Teed ja kõrgused: Maa- ja Ruumiameti avaandmed.",
+f2:"Assetto Corsa Rally ja autode nimed kuuluvad nende omanikele. See on fänni tehtud leht, mängu tegijatega seotud ei ole.",
+all:"Kõik",climb:"tõusu",gravel:"kruus",build:"Tulemas esimesena",later:"Varsti saadaval",ready:"Valmis",dl:"Laadi alla",soon:"Varsti",
+firstNote:"Esimene katse, mis välja tuleb. Allalaadimise nupp ilmub siia, kui Ridala on valmis.",
+carSub:"Rallyauto, tehtud nullist",carState:"Ehitamisel"}
+};
+const SER={vd:"Valge Daami Ralli",vd97:"Valge Daami Ralli 1997",re:"Rally Estonia 2026"};
+// Kui katse ZIP on GitHubi Releases'is, lisa katse reale: dl:"<faili link>", mb:<suurus MB>, v:"v1.0".
+// Siis tekib kaardile "Laadi alla" nupp. Ilma dl-ita on kaardil "Varsti saadaval".
+const S=[
+{id:"ridala",n:"Ridala",s:"vd",km:5.37,c:18,first:1},
+{id:"roosta",n:"Roosta",s:"vd",km:14.06,c:60},
+{id:"espre",n:"Espre",s:"vd",km:20.56,c:60},
+{id:"valgevalja",n:"Valgevälja",s:"vd",km:19.81,c:66},
+{id:"oru",n:"Oru",s:"vd",km:11.86,c:52},
+{id:"keedika",n:"Keedika",s:"vd",km:9.86,c:46},
+{id:"martna",n:"Martna",s:"vd",km:6.61,c:22},
+{id:"asukula",n:"Asuküla",s:"vd97",km:10.78,c:29},
+{id:"kambja",n:"Kambja",s:"re",km:23.74,c:343},
+{id:"peipsiaare",n:"Peipsiääre",s:"re",km:24.35,c:283},
+{id:"raanitsa",n:"Raanitsa",s:"re",km:21.45,c:256}
+];
+const C=[
+{n:"Ford Focus",body:"#f3f5f8",shade:"#c9d1dc",stripe:"#1f4fbf",doors:5},
+{n:"Toyota Corolla",body:"#d7262e",shade:"#a51b22",stripe:"#f3f5f8",doors:3}
+];
+const MAX=Math.max(...S.map(x=>x.km));
+const FILT=[{k:"all"},{k:"vd",l:"Valge Daami Ralli"},{k:"re",l:"Rally Estonia 2026"}];
+let lang="en",filt="all";
+try{const v=localStorage.getItem("acr-lang");if(v==="et"||v==="en")lang=v;else if((navigator.language||"").toLowerCase().startsWith("et"))lang="et"}catch(e){if((navigator.language||"").toLowerCase().startsWith("et"))lang="et"}
+const $=i=>document.getElementById(i);
+const num=(x,d)=>x.toLocaleString(lang==="et"?"et-EE":"en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});
+const flag='<span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>';
+
+function chips(){
+ const t=T[lang];
+ $("chips").innerHTML=FILT.map(f=>{const n=f.k==="all"?S.length:S.filter(x=>x.s.startsWith(f.k)).length;return `<button class="chip" type="button" data-f="${f.k}" aria-pressed="${filt===f.k}">${f.l||t.all} <small>${n}</small></button>`}).join("");
+}
+function stages(){
+ const t=T[lang];
+ $("grid").innerHTML=S.filter(x=>filt==="all"||x.s.startsWith(filt)).map(x=>`
+ <article class="card${x.first?" first":""}">
+  <img src="img/${x.id}.jpg" alt="SS ${x.n} loading screen" loading="lazy" width="1280" height="720">
+  <div class="body">
+   <div class="ser">${flag}${SER[x.s]}</div>
+   <h3>SS ${x.n}</h3>
+   <div class="nums"><span><b>${num(x.km,2)}</b>km</span><span><b>${num(x.c,0)}</b>m ${t.climb}</span><span>${t.gravel}</span></div>
+   <div class="len" aria-hidden="true"><i style="width:${(x.km/MAX*100).toFixed(1)}%"></i></div>
+   ${x.first&&!x.dl?`<p class="note" style="margin:0">${t.firstNote}</p>`:""}
+   <div class="foot">
+    <span class="tag${x.first||x.dl?" on":""}">${x.dl?(x.v||t.ready):x.first?t.build:t.later}</span>
+    ${x.dl?`<a class="btn gold" href="${x.dl}">${t.dl}${x.mb?` · ${num(x.mb,0)} MB`:""}</a>`:""}
+   </div>
+  </div>
+ </article>`).join("");
+}
+function carSvg(c){
+ const win=c.doors===5
+  ?`<path d="M112 70C126 54 140 46 160 44L198 43V70Z" fill="#1a2c44"/><path d="M204 43H234C244 44 252 50 257 60L261 70H204Z" fill="#1a2c44"/>`
+  :`<path d="M112 70C126 54 140 46 160 44L226 43C238 44 248 52 254 62L257 70Z" fill="#1a2c44"/>`;
+ const wing=c.doors===5
+  ?`<path d="M236 33L270 31L272 37L240 38Z" fill="${c.shade}"/>`
+  :`<path d="M228 28L276 25L278 33L232 35Z" fill="${c.shade}"/><path d="M244 35L246 40M266 33L266 40" stroke="${c.shade}" stroke-width="4"/>`;
+ const wheel=x=>`<circle cx="${x}" cy="108" r="21" fill="#0d0f12"/><circle cx="${x}" cy="108" r="12" fill="#cfd6df"/><circle cx="${x}" cy="108" r="12" fill="none" stroke="#8b95a3" stroke-width="2" stroke-dasharray="4 5"/><circle cx="${x}" cy="108" r="3.5" fill="#5b6573"/>`;
+ return `<svg viewBox="0 0 320 140" role="img" aria-label="${c.n}">
+ <ellipse cx="160" cy="128" rx="140" ry="7" fill="rgba(0,0,0,.45)"/>
+ ${wing}
+ <path d="M20 100C18 88 24 80 38 78L104 70C120 52 138 41 160 39L236 38C250 39 260 46 266 58L290 82C298 86 300 94 300 100V104C300 107 298 109 295 109H272A26 26 0 0 0 220 109H118A26 26 0 0 0 66 109H26C22 109 20 106 20 100Z" fill="${c.body}"/>
+ <path d="M20 96H300V104C300 107 298 109 295 109H272A26 26 0 0 0 220 109H118A26 26 0 0 0 66 109H26C22 109 20 106 20 100Z" fill="rgba(0,0,0,.2)"/>
+ <path d="M24 90L296 86" stroke="${c.stripe}" stroke-width="7"/>
+ ${win}
+ <path d="M106 71C121 53 139 42 160 40L236 39C249 40 258 46 264 57" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>
+ <path d="M24 84L40 82L42 88L26 90Z" fill="#fff6c4"/>
+ <path d="M288 82L298 88L297 93L286 90Z" fill="#e5484d"/>
+ ${wheel(92)}${wheel(246)}
+ </svg>`;
+}
+function cars(){
+ const t=T[lang];
+ $("cgrid").innerHTML=C.map(c=>`<article class="car">${carSvg(c)}<div class="body"><h3>${c.n}</h3><p>${t.carSub}</p><div class="foot"><span class="tag on">${t.carState}</span><span class="btn ghost" aria-disabled="true">${t.soon}</span></div></div></article>`).join("");
+}
+function trees(){
+ let s=7,p="";const r=()=>(s=(s*9301+49297)%233280)/233280;
+ let back="",front="";
+ for(let x=-20;x<1460;x+=14+r()*16){const h=40+r()*50,w=h*.32;back+=`M${x.toFixed(0)} 140L${(x+w).toFixed(0)} ${(140-h).toFixed(0)}L${(x+2*w).toFixed(0)} 140Z`}
+ for(let x=-30;x<1460;x+=22+r()*26){const h=60+r()*70,w=h*.3;front+=`M${x.toFixed(0)} 140L${(x+w).toFixed(0)} ${(140-h).toFixed(0)}L${(x+2*w).toFixed(0)} 140Z`}
+ $("trees").innerHTML=`<path d="${back}" fill="#0e2030"/><path d="${front}" fill="#081210"/><rect y="128" width="1440" height="12" fill="#081210"/>`;
+}
+function apply(){
+ const t=T[lang];document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>{const v=t[e.dataset.t];if(v)e.textContent=v});
+ $("l-et").setAttribute("aria-pressed",lang==="et");$("l-en").setAttribute("aria-pressed",lang==="en");
+ $("s-n").textContent=S.length;
+ $("s-km").textContent=num(Math.round(S.reduce((a,x)=>a+x.km,0)),0)+" km";
+ chips();stages();cars();
+}
+$("l-et").addEventListener("click",()=>{lang="et";try{localStorage.setItem("acr-lang",lang)}catch(e){}apply()});
+$("l-en").addEventListener("click",()=>{lang="en";try{localStorage.setItem("acr-lang",lang)}catch(e){}apply()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;chips();stages()});
+trees();apply();
+}
+</script>
+</body>
+</html>
