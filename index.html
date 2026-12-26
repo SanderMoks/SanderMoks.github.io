@@ -101,7 +101,7 @@ nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .cars{background:linear-gradient(180deg,var(--forest),#0a1622)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
 .car{background:radial-gradient(120% 90% at 50% 20%,#183766 0%,var(--card2) 70%);border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden;display:flex;flex-direction:column}
-.car svg{width:100%;height:auto;display:block;padding:18px 10px 0}
+.car img{width:100%;height:auto;aspect-ratio:7/4;object-fit:contain;object-position:center bottom;display:block;padding:18px 16px 0;filter:drop-shadow(0 16px 12px rgba(0,0,0,.5))}
 .car .body{padding:4px 22px 22px;display:flex;flex-direction:column;gap:10px}
 .car p{color:var(--muted)}
 
@@ -189,7 +189,7 @@ footer p{max-width:46em}
   <div class="head">
    <div>
     <h2 data-t="h2c">Cars</h2>
-    <p data-t="pc">Rally cars modelled from scratch. Pictures and downloads come when they are ready.</p>
+    <p data-t="pc">Rally cars modelled from scratch. Downloads come when the cars are ready.</p>
    </div>
   </div>
   <div class="cgrid" id="cgrid"></div>
@@ -246,7 +246,7 @@ lead:"Real Estonian roads, built by hand from Estonian Land and Spatial Developm
 sN:"stages",sKm:"of gravel",sCars:"cars on the way",see:"See the stages",seeSup:"Support the work",
 next:"Out now: SS Ridala and the Haapsalu ice stage",
 h2s:"Stages",ps:"Each stage comes as one ZIP with an installer. Lengths are measured on the road, start to finish.",
-h2c:"Cars",pc:"Rally cars modelled from scratch. Pictures and downloads come when they are ready.",
+h2c:"Cars",pc:"Rally cars modelled from scratch. Downloads come when the cars are ready.",
 h2i:"Install in three steps",i1:"Download",i1p:"Pick a stage and download its ZIP file.",i2:"Install",i2p:"Unzip it and run the installer. It finds the game folder by itself.",i3:"Drive",i3p:"Start the game. The stage is in the menu under its rally, for example Valge Daami Ralli.",
 req:"Nothing else to install: the installer brings everything a stage needs. You can install several stages, they share one menu.",h2sup:"Everything here is free",
 psup:"Each stage takes many hours: maps, heights, grass, trees, pace notes and test drives. If you enjoyed a drive and want to say thanks, you can buy me a coffee. There is no obligation.",
@@ -261,7 +261,7 @@ lead:"Päris Eesti teed, ehitatud käsitsi Maa- ja Ruumiameti kaartide järgi: r
 sN:"katset",sKm:"kruusa",sCars:"autot tulemas",see:"Vaata katseid",seeSup:"Toeta tööd",
 next:"Nüüd saadaval: SS Ridala ja Haapsalu jäärada",
 h2s:"Katsed",ps:"Iga katse on üks ZIP-fail koos paigaldajaga. Pikkus on mõõdetud teel, stardist finišini.",
-h2c:"Autod",pc:"Nullist tehtud rallyautod. Pildid ja allalaadimine tulevad, kui autod on valmis.",
+h2c:"Autod",pc:"Nullist tehtud rallyautod. Allalaadimine tuleb, kui autod on valmis.",
 h2i:"Paigaldus kolme sammuga",i1:"Laadi alla",i1p:"Vali katse ja laadi selle ZIP-fail alla.",i2:"Paigalda",i2p:"Paki lahti ja käivita paigaldaja. See leiab mängu kausta ise.",i3:"Sõida",i3p:"Ava mäng. Katse on menüüs oma ralli all, näiteks Valge Daami Ralli.",
 req:"Muud pole vaja paigaldada: paigaldaja toob kõik, mis katsel vaja. Võid paigaldada mitu katset, neil on ühine menüü.",h2sup:"Kõik siin on tasuta",
 psup:"Iga katse on tunde ja tunde tööd: kaardid, kõrgused, rohi, puud, kaardilugeja ja proovisõidud. Kui sõit meeldis ja tahad aitäh öelda, võid mulle kohvi välja teha. Kohustust pole.",
@@ -289,8 +289,8 @@ const S=[
 {id:"raanitsa",n:"Raanitsa",s:"re",km:21.45,c:256}
 ];
 const C=[
-{n:"Ford Focus",body:"#f3f5f8",shade:"#c9d1dc",stripe:"#1f4fbf",doors:5},
-{n:"Toyota Corolla",body:"#d7262e",shade:"#a51b22",stripe:"#f3f5f8",doors:3}
+{n:"Ford Focus RS WRC 03",img:"focus"},
+{n:"Toyota Corolla WRC",img:"corolla"}
 ];
 const MAX=Math.max(...S.map(x=>x.km));
 const FILT=[{k:"all"},{k:"vd",l:"Valge Daami Ralli"},{k:"re",l:"Rally Estonia 2026"},{k:"ee",t:"iceChip"}];
@@ -322,30 +322,9 @@ function stages(){
   </div>
  </article>`).join("");
 }
-function carSvg(c){
- const win=c.doors===5
-  ?`<path d="M112 70C126 54 140 46 160 44L198 43V70Z" fill="#1a2c44"/><path d="M204 43H234C244 44 252 50 257 60L261 70H204Z" fill="#1a2c44"/>`
-  :`<path d="M112 70C126 54 140 46 160 44L226 43C238 44 248 52 254 62L257 70Z" fill="#1a2c44"/>`;
- const wing=c.doors===5
-  ?`<path d="M236 33L270 31L272 37L240 38Z" fill="${c.shade}"/>`
-  :`<path d="M228 28L276 25L278 33L232 35Z" fill="${c.shade}"/><path d="M244 35L246 40M266 33L266 40" stroke="${c.shade}" stroke-width="4"/>`;
- const wheel=x=>`<circle cx="${x}" cy="108" r="21" fill="#0d0f12"/><circle cx="${x}" cy="108" r="12" fill="#cfd6df"/><circle cx="${x}" cy="108" r="12" fill="none" stroke="#8b95a3" stroke-width="2" stroke-dasharray="4 5"/><circle cx="${x}" cy="108" r="3.5" fill="#5b6573"/>`;
- return `<svg viewBox="0 0 320 140" role="img" aria-label="${c.n}">
- <ellipse cx="160" cy="128" rx="140" ry="7" fill="rgba(0,0,0,.45)"/>
- ${wing}
- <path d="M20 100C18 88 24 80 38 78L104 70C120 52 138 41 160 39L236 38C250 39 260 46 266 58L290 82C298 86 300 94 300 100V104C300 107 298 109 295 109H272A26 26 0 0 0 220 109H118A26 26 0 0 0 66 109H26C22 109 20 106 20 100Z" fill="${c.body}"/>
- <path d="M20 96H300V104C300 107 298 109 295 109H272A26 26 0 0 0 220 109H118A26 26 0 0 0 66 109H26C22 109 20 106 20 100Z" fill="rgba(0,0,0,.2)"/>
- <path d="M24 90L296 86" stroke="${c.stripe}" stroke-width="7"/>
- ${win}
- <path d="M106 71C121 53 139 42 160 40L236 39C249 40 258 46 264 57" stroke="rgba(255,255,255,.55)" stroke-width="2" fill="none"/>
- <path d="M24 84L40 82L42 88L26 90Z" fill="#fff6c4"/>
- <path d="M288 82L298 88L297 93L286 90Z" fill="#e5484d"/>
- ${wheel(92)}${wheel(246)}
- </svg>`;
-}
 function cars(){
  const t=T[lang];
- $("cgrid").innerHTML=C.map(c=>`<article class="car">${carSvg(c)}<div class="body"><h3>${c.n}</h3><p>${t.carSub}</p><div class="foot"><span class="tag on">${t.carState}</span><span class="btn ghost" aria-disabled="true">${t.soon}</span></div></div></article>`).join("");
+ $("cgrid").innerHTML=C.map(c=>`<article class="car"><img src="img/${c.img}.webp" alt="${c.n}" loading="lazy" width="1000" height="572"><div class="body"><h3>${c.n}</h3><p>${t.carSub}</p><div class="foot"><span class="tag on">${t.carState}</span><span class="btn ghost" aria-disabled="true">${t.soon}</span></div></div></article>`).join("");
 }
 function trees(){
  let s=7,p="";const r=()=>(s=(s*9301+49297)%233280)/233280;
