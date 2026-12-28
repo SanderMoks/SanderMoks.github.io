@@ -299,7 +299,7 @@ f2:"Assetto Corsa Rally and car names belong to their owners. This is a fan-made
 all:"All",climb:"climb",gravel:"gravel",ice:"ice",iceChip:"Ice stage",build:"Coming first",later:"Coming soon",ready:"Ready",dl:"Download",soon:"Soon",
 firstNote:"The first stage to be released. The download button appears here when Ridala is ready.",
 thx:"Thanks for the coffee",carSub:"Still being built",
-news:"News",newB:"New",newsMore:"Earlier",newsLess:"Hide",
+news:"News",newB:"New",down:"Scroll down to download",newsMore:"Earlier",newsLess:"Hide",
 upd:"Updates: when a stage gets a new version, it shows up in the news at the top. Download the new ZIP and install it the same way. It replaces the old version, and the menu stays as it is."},
 et:{tag:"Katsed ja autod ACR-ile",nStages:"Katsed",nCars:"Autod",nInstall:"Paigaldus",nSupport:"Toeta",coffee:"Osta mulle kohvi",
 kick:"Eesti · Assetto Corsa Rally",h1:"Eesti kruusakatsed, tasuta allalaadimiseks",
@@ -316,7 +316,7 @@ f2:"Assetto Corsa Rally ja autode nimed kuuluvad nende omanikele. See on fänni 
 all:"Kõik",climb:"tõusu",gravel:"kruus",ice:"jää",iceChip:"Jäärada",build:"Tulemas esimesena",later:"Varsti saadaval",ready:"Valmis",dl:"Laadi alla",soon:"Varsti",
 firstNote:"Esimene katse, mis välja tuleb. Allalaadimise nupp ilmub siia, kui Ridala on valmis.",
 thx:"Aitäh kohvi eest",carSub:"Veel ehitamisel",
-news:"Uudised",newB:"Uus",newsMore:"Varasemad",newsLess:"Peida",
+news:"Uudised",newB:"Uus",down:"Allalaadimiseks liigu allapoole",newsMore:"Varasemad",newsLess:"Peida",
 upd:"Uuendused: kui katsest tuleb uus versioon, näed seda üleval uudistes. Laadi uus ZIP ja paigalda see samamoodi. See asendab vana versiooni ja menüü jääb samaks."}
 };
 const SER={vd:"Valge Daami Ralli",vd97:"Valge Daami Ralli 1997",re:"Rally Estonia 2026",ee:"Estonia"};
@@ -352,7 +352,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 
 // Uudised: uudised.json = [{"d":"2026-12-27","k":"ridala","et":"Eesti tekst","en":"English text"}, ...]
 // d = kuupäev (YYYY-MM-DD), uusim tuleb ribale ise. k = katse id loendist S: siis on uudise juures selle katse
-// "Laadi alla" nupp (alati katse uusim versioon). Ilma k-ta on nupp "Vaata katseid". 14 päeva on uudisel silt "Uus".
+// (k-d ei kasutata: kasutaja 28.12 - uudiste juures allalaadimislinke ei ole, igal uudisel "liigu allapoole" viide katsete juurde). 14 päeva on uudisel silt "Uus".
 let NEWS=[],newsOpen=false;
 function news(){
  const t=T[lang];
@@ -360,10 +360,10 @@ function news(){
  const day=s=>{const x=new Date(s+"T12:00:00");return isNaN(x)?esc(s):x.toLocaleDateString(lang==="et"?"et-EE":"en-GB",lang==="et"?{day:"numeric",month:"numeric",year:"numeric"}:{day:"numeric",month:"short",year:"numeric"})};
  const txt=n=>esc(n[lang]||n.en||n.et||"");
  const fresh=n=>Date.now()-new Date(n.d+"T12:00:00")<14*864e5;
- const btn=n=>{const x=S.find(y=>y.id===n.k);return x&&x.dl?`<a class="btn gold" href="${x.dl}">${t.dl} ${x.v||""}${x.mb?` · ${num(x.mb,0)} MB`:""}</a>`:`<a class="btn ghost" href="#stages">${t.see}</a>`};
+ const btn=()=>`<a class="btn ghost" href="#stages">${t.down} &darr;</a>`;
  const a=NEWS[0];
  $("news-row").innerHTML=`<span class="news-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 9h3v8a2 2 0 0 1-4 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h7M7 12.5h7M7 16h4" stroke="currentColor" stroke-width="2"/></svg>${t.news}</span>${fresh(a)?`<span class="news-new">${t.newB}</span>`:""}<span class="news-d">${day(a.d)}</span><span class="news-t">${txt(a)}</span><span class="news-a">${btn(a)}${NEWS.length>1?`<button class="news-more" id="news-more" type="button" aria-expanded="${newsOpen}" aria-controls="news-list">${newsOpen?t.newsLess:t.newsMore} (${NEWS.length-1})</button>`:""}</span>`;
- $("news-list").innerHTML=NEWS.slice(1).map(n=>`<li><span class="news-d">${day(n.d)}</span><span class="news-t">${txt(n)}</span></li>`).join("");
+ $("news-list").innerHTML=NEWS.slice(1).map(n=>`<li><span class="news-d">${day(n.d)}</span><span class="news-t">${txt(n)}</span><a class="news-more" href="#stages">${t.down} &darr;</a></li>`).join("");
  $("news-list").hidden=!newsOpen;
  $("news").setAttribute("aria-label",t.news);
  $("news").hidden=false;
