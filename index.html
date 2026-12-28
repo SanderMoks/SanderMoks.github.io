@@ -53,6 +53,24 @@ nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .cof svg{width:20px;height:20px}
 @media(max-width:760px){nav{order:3;width:100%}.bar .cof span{display:none}.bar .cof{padding:0 12px}}
 
+/* news strip */
+.news{background:#0b1f40;border-bottom:1px solid var(--line);font-size:15px}
+.news[hidden]{display:none}
+.news-row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding-block:8px}
+.news-l{flex:none;display:inline-flex;align-items:center;gap:7px;color:var(--gold);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:13px}
+.news-l svg{width:16px;height:16px}
+.news-new{flex:none;background:var(--green);color:#04210f;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.news-d{flex:none;color:var(--muted)}
+.news-t{flex:1 1 260px;color:var(--ink)}
+.news-a{flex:none;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.news .btn{min-height:36px;padding:0 14px;font-size:15px}
+.news-more{all:unset;cursor:pointer;color:var(--muted);font-weight:600;min-height:36px;display:inline-flex;align-items:center;padding:0 8px;border-radius:8px}
+.news-more:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.news-more:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.news-list{list-style:none;margin:0;padding:0 0 10px;display:grid;gap:0}
+.news-list[hidden]{display:none}
+.news-list li{display:flex;gap:4px 14px;flex-wrap:wrap;align-items:baseline;padding-block:7px;border-top:1px solid var(--line)}
+
 /* supporters ribbon */
 .thx{background:#071328;border-bottom:1px solid var(--line);display:flex;align-items:center;font-size:15px;overflow:hidden}
 .thx[hidden]{display:none}
@@ -160,6 +178,13 @@ footer p{max-width:46em}
  </div>
 </header>
 
+<div class="news" id="news" role="region" aria-label="News" hidden>
+ <div class="wrap">
+  <div class="news-row" id="news-row"></div>
+  <ul class="news-list" id="news-list" hidden></ul>
+ </div>
+</div>
+
 <div class="thx" id="thx" hidden>
  <span class="thx-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8Z" fill="currentColor"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-t="thx">Thanks for the coffee</span></span>
  <div class="thx-run"><div class="thx-track" id="thx-track"></div></div>
@@ -183,7 +208,7 @@ footer p{max-width:46em}
   </div>
   <figure class="shot" style="margin:0">
    <img src="img/ridala.jpg" alt="Loading screen of SS Ridala: 5.37 km gravel stage of Valge Daami Ralli, route map and elevation profile" width="1280" height="720">
-   <figcaption><span class="dot" aria-hidden="true"></span><span data-t="next">Out now: SS Ridala and the Haapsalu ice stage</span></figcaption>
+   <figcaption><span class="dot" aria-hidden="true"></span><span data-t="next">Out now: SS Raanitsa, SS Vana-Otepää, SS Ridala and the Haapsalu ice stage</span></figcaption>
   </figure>
  </div>
  <svg class="trees" id="trees" viewBox="0 0 1440 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
@@ -223,6 +248,7 @@ footer p{max-width:46em}
    <div class="step"><b data-t="i3">Drive</b><p data-t="i3p">Start the game. The stage is in the menu under its rally, for example Valge Daami Ralli.</p></div>
   </div>
   <p class="req" data-t="req">Nothing else to install: the installer brings everything a stage needs. You can install several stages, they share one menu.</p>
+  <p class="req" data-t="upd">Updates: when a stage gets a new version, it shows up in the news at the top. Download the new ZIP and install it the same way. It replaces the old version, and the menu stays as it is.</p>
  </div>
 </section>
 
@@ -262,7 +288,7 @@ en:{tag:"Stages & cars for ACR",nStages:"Stages",nCars:"Cars",nInstall:"Install"
 kick:"Estonia · Assetto Corsa Rally",h1:"Estonian gravel stages, free to download",
 lead:"Real Estonian roads, built by hand from Estonian Land and Spatial Development Board maps, with grass, forests and spectators. Every stage is free.",
 sN:"stages",sKm:"of gravel",sCars:"cars on the way",see:"See the stages",seeSup:"Support the work",
-next:"Out now: SS Ridala and the Haapsalu ice stage",
+next:"Out now: SS Raanitsa, SS Vana-Otepää, SS Ridala and the Haapsalu ice stage",
 h2s:"Stages",ps:"Each stage comes as one ZIP with an installer. Lengths are measured on the road, start to finish.",
 h2c:"Cars",pc:"Rally cars modelled from scratch. Downloads come when the cars are ready.",
 h2i:"Install in three steps",i1:"Download",i1p:"Pick a stage and download its ZIP file.",i2:"Install",i2p:"Unzip it and run the installer. It finds the game folder by itself.",i3:"Drive",i3p:"Start the game. The stage is in the menu under its rally, for example Valge Daami Ralli.",
@@ -272,12 +298,14 @@ f1:"Roads and heights: open data of the Estonian Land and Spatial Development Bo
 f2:"Assetto Corsa Rally and car names belong to their owners. This is a fan-made page, not connected to the game's makers.",
 all:"All",climb:"climb",gravel:"gravel",ice:"ice",iceChip:"Ice stage",build:"Coming first",later:"Coming soon",ready:"Ready",dl:"Download",soon:"Soon",
 firstNote:"The first stage to be released. The download button appears here when Ridala is ready.",
-thx:"Thanks for the coffee",carSub:"Still being built"},
+thx:"Thanks for the coffee",carSub:"Still being built",
+news:"News",newB:"New",newsMore:"Earlier",newsLess:"Hide",
+upd:"Updates: when a stage gets a new version, it shows up in the news at the top. Download the new ZIP and install it the same way. It replaces the old version, and the menu stays as it is."},
 et:{tag:"Katsed ja autod ACR-ile",nStages:"Katsed",nCars:"Autod",nInstall:"Paigaldus",nSupport:"Toeta",coffee:"Osta mulle kohvi",
 kick:"Eesti · Assetto Corsa Rally",h1:"Eesti kruusakatsed, tasuta allalaadimiseks",
 lead:"Päris Eesti teed, ehitatud käsitsi Maa- ja Ruumiameti kaartide järgi: rohi, metsad ja pealtvaatajad. Kõik katsed on tasuta.",
 sN:"katset",sKm:"kruusa",sCars:"autot tulemas",see:"Vaata katseid",seeSup:"Toeta tööd",
-next:"Nüüd saadaval: SS Ridala ja Haapsalu jäärada",
+next:"Nüüd saadaval: SS Raanitsa, SS Vana-Otepää, SS Ridala ja Haapsalu jäärada",
 h2s:"Katsed",ps:"Iga katse on üks ZIP-fail koos paigaldajaga. Pikkus on mõõdetud teel, stardist finišini.",
 h2c:"Autod",pc:"Nullist tehtud ralliautod. Allalaadimine tuleb, kui autod on valmis.",
 h2i:"Paigaldus kolme sammuga",i1:"Laadi alla",i1p:"Vali katse ja laadi selle ZIP-fail alla.",i2:"Paigalda",i2p:"Paki lahti ja käivita paigaldaja. See leiab mängu kausta ise.",i3:"Sõida",i3p:"Ava mäng. Katse on menüüs oma ralli all, näiteks Valge Daami Ralli.",
@@ -287,14 +315,18 @@ f1:"Teed ja kõrgused: Maa- ja Ruumiameti avaandmed.",
 f2:"Assetto Corsa Rally ja autode nimed kuuluvad nende omanikele. See on fänni tehtud leht, mängu tegijatega seotud ei ole.",
 all:"Kõik",climb:"tõusu",gravel:"kruus",ice:"jää",iceChip:"Jäärada",build:"Tulemas esimesena",later:"Varsti saadaval",ready:"Valmis",dl:"Laadi alla",soon:"Varsti",
 firstNote:"Esimene katse, mis välja tuleb. Allalaadimise nupp ilmub siia, kui Ridala on valmis.",
-thx:"Aitäh kohvi eest",carSub:"Veel ehitamisel"}
+thx:"Aitäh kohvi eest",carSub:"Veel ehitamisel",
+news:"Uudised",newB:"Uus",newsMore:"Varasemad",newsLess:"Peida",
+upd:"Uuendused: kui katsest tuleb uus versioon, näed seda üleval uudistes. Laadi uus ZIP ja paigalda see samamoodi. See asendab vana versiooni ja menüü jääb samaks."}
 };
 const SER={vd:"Valge Daami Ralli",vd97:"Valge Daami Ralli 1997",re:"Rally Estonia 2026",ee:"Estonia"};
 // Kui katse ZIP on GitHubi Releases'is, lisa katse reale: dl:"<faili link>", mb:<suurus MB>, v:"v1.0".
 // Siis tekib kaardile "Laadi alla" nupp. Ilma dl-ita on kaardil "Varsti saadaval". t = pealkiri (muidu "SS <n>"), p:"ice" = jää.
 const S=[
-{id:"ridala",n:"Ridala",s:"vd",km:5.37,c:18,first:1,dl:"https://github.com/SanderMoks/SanderMoks.github.io/releases/download/ridala-v1.0/SS-Ridala-v1.0.zip",mb:338,v:"v1.0"},
-{id:"haapsalu",n:"Haapsalu laht",t:"Haapsalu laht / JÄÄRADA",s:"ee",km:6.10,c:0,p:"ice",dl:"https://github.com/SanderMoks/SanderMoks.github.io/releases/download/haapsalu-v1.0/Haapsalu-laht-JAARADA-v1.0.zip",mb:200,v:"v1.0"},
+{id:"ridala",n:"Ridala",s:"vd",km:5.37,c:18,first:1,dl:"https://github.com/SanderMoks/SanderMoks.github.io/releases/download/ridala-v1.1/SS-Ridala-v1.1.zip",mb:350,v:"v1.1"},
+{id:"vanaotepaa",n:"Vana-Otepää",t:"SS Vana-Otepää Shakedown",s:"re",km:3.00,c:64,dl:"https://github.com/SanderMoks/SanderMoks.github.io/releases/download/vanaotepaa-v1.0/SS-Vana-Otepaa-v1.0.zip",mb:277,v:"v1.0"},
+{id:"raanitsa",n:"Raanitsa",s:"re",km:21.45,c:256,dl:"https://github.com/SanderMoks/SanderMoks.github.io/releases/download/raanitsa-v1.0/SS-Raanitsa-v1.0.zip",mb:612,v:"v1.0"},
+{id:"haapsalu",n:"Haapsalu laht",t:"Haapsalu laht / JÄÄRADA",s:"ee",km:6.10,c:0,p:"ice",dl:"https://github.com/SanderMoks/SanderMoks.github.io/releases/download/haapsalu-v1.1/Haapsalu-laht-JAARADA-v1.1.zip",mb:201,v:"v1.1"},
 {id:"roosta",n:"Roosta",s:"vd",km:14.06,c:60},
 {id:"espre",n:"Espre",s:"vd",km:20.56,c:60},
 {id:"valgevalja",n:"Valgevälja",s:"vd",km:19.81,c:66},
@@ -303,8 +335,7 @@ const S=[
 {id:"martna",n:"Martna",s:"vd",km:6.61,c:22},
 {id:"asukula",n:"Asuküla",s:"vd97",km:10.78,c:29},
 {id:"kambja",n:"Kambja",s:"re",km:23.74,c:343},
-{id:"peipsiaare",n:"Peipsiääre",s:"re",km:24.35,c:283},
-{id:"raanitsa",n:"Raanitsa",s:"re",km:21.45,c:256}
+{id:"peipsiaare",n:"Peipsiääre",s:"re",km:24.35,c:283}
 ];
 const C=[
 {n:"Ford Focus RS WRC 03",img:"focus-martin-park"},
@@ -317,6 +348,28 @@ try{const v=localStorage.getItem("acr-lang");if(v==="et"||v==="en")lang=v;else i
 const $=i=>document.getElementById(i);
 const num=(x,d)=>x.toLocaleString(lang==="et"?"et-EE":"en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});
 const flag='<span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Uudised: uudised.json = [{"d":"2026-12-27","k":"ridala","et":"Eesti tekst","en":"English text"}, ...]
+// d = kuupäev (YYYY-MM-DD), uusim tuleb ribale ise. k = katse id loendist S: siis on uudise juures selle katse
+// "Laadi alla" nupp (alati katse uusim versioon). Ilma k-ta on nupp "Vaata katseid". 14 päeva on uudisel silt "Uus".
+let NEWS=[],newsOpen=false;
+function news(){
+ const t=T[lang];
+ if(!NEWS.length){$("news").hidden=true;return}
+ const day=s=>{const x=new Date(s+"T12:00:00");return isNaN(x)?esc(s):x.toLocaleDateString(lang==="et"?"et-EE":"en-GB",lang==="et"?{day:"numeric",month:"numeric",year:"numeric"}:{day:"numeric",month:"short",year:"numeric"})};
+ const txt=n=>esc(n[lang]||n.en||n.et||"");
+ const fresh=n=>Date.now()-new Date(n.d+"T12:00:00")<14*864e5;
+ const btn=n=>{const x=S.find(y=>y.id===n.k);return x&&x.dl?`<a class="btn gold" href="${x.dl}">${t.dl} ${x.v||""}${x.mb?` · ${num(x.mb,0)} MB`:""}</a>`:`<a class="btn ghost" href="#stages">${t.see}</a>`};
+ const a=NEWS[0];
+ $("news-row").innerHTML=`<span class="news-l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 9h3v8a2 2 0 0 1-4 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h7M7 12.5h7M7 16h4" stroke="currentColor" stroke-width="2"/></svg>${t.news}</span>${fresh(a)?`<span class="news-new">${t.newB}</span>`:""}<span class="news-d">${day(a.d)}</span><span class="news-t">${txt(a)}</span><span class="news-a">${btn(a)}${NEWS.length>1?`<button class="news-more" id="news-more" type="button" aria-expanded="${newsOpen}" aria-controls="news-list">${newsOpen?t.newsLess:t.newsMore} (${NEWS.length-1})</button>`:""}</span>`;
+ $("news-list").innerHTML=NEWS.slice(1).map(n=>`<li><span class="news-d">${day(n.d)}</span><span class="news-t">${txt(n)}</span></li>`).join("");
+ $("news-list").hidden=!newsOpen;
+ $("news").setAttribute("aria-label",t.news);
+ $("news").hidden=false;
+}
+$("news-row").addEventListener("click",e=>{if(!e.target.closest("#news-more"))return;newsOpen=!newsOpen;news();$("news-more").focus()});
+fetch("uudised.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(L=>{NEWS=(Array.isArray(L)?L:[]).filter(n=>n&&typeof n.d==="string"&&(n.et||n.en)).sort((a,b)=>b.d.localeCompare(a.d));news()}).catch(()=>{});
 
 function chips(){
  const t=T[lang];
@@ -357,7 +410,7 @@ function apply(){
  $("l-et").setAttribute("aria-pressed",lang==="et");$("l-en").setAttribute("aria-pressed",lang==="en");
  $("s-n").textContent=S.length;
  $("s-km").textContent=num(Math.round(S.filter(x=>x.p!=="ice").reduce((a,x)=>a+x.km,0)),0)+" km";
- chips();stages();cars();
+ chips();stages();cars();news();
 }
 $("l-et").addEventListener("click",()=>{lang="et";try{localStorage.setItem("acr-lang",lang)}catch(e){}apply()});
 $("l-en").addEventListener("click",()=>{lang="en";try{localStorage.setItem("acr-lang",lang)}catch(e){}apply()});
@@ -366,7 +419,6 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(
 function thanks(list){
  const L=(Array.isArray(list)?list:[]).filter(x=>x&&typeof x.n==="string"&&x.n.trim());
  if(!L.length){$("thx").hidden=true;return}
- const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const li=L.map(x=>`<li>${esc(x.n.trim().slice(0,40))}${x.k>1?`<small>☕ × ${x.k|0}</small>`:"<small>☕</small>"}</li>`).join("");
  let ul=li; while(ul.split("<li>").length-1<12&&L.length<12)ul+=li;
  $("thx-track").innerHTML=`<ul>${ul}</ul><ul aria-hidden="true">${ul}</ul>`;
