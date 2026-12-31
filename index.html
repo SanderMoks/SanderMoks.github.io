@@ -415,15 +415,19 @@ function apply(){
 $("l-et").addEventListener("click",()=>{lang="et";try{localStorage.setItem("acr-lang",lang)}catch(e){}apply()});
 $("l-en").addEventListener("click",()=>{lang="en";try{localStorage.setItem("acr-lang",lang)}catch(e){}apply()});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;chips();stages()});
-// Toetajad: toetajad.json = [{"n":"Nimi","k":3}, ...] (k = kohvide arv). Riba on peidus, kuni nimekiri on tühi.
+// Toetajad: toetajad.json = [{"n":"Nimi"}, ...]. 31.12.2026: summat ei näita, nimi lihtsalt jookseb; iga nimi läheb ühe korra üle riba
+// (vähe nimesid: rida venitatakse riba laiuseks, mitte ei korrata). Riba on peidus, kuni nimekiri on tühi.
 function thanks(list){
  const L=(Array.isArray(list)?list:[]).filter(x=>x&&typeof x.n==="string"&&x.n.trim());
  if(!L.length){$("thx").hidden=true;return}
- const li=L.map(x=>`<li>${esc(x.n.trim().slice(0,40))}${x.k>1?`<small>☕ × ${x.k|0}</small>`:"<small>☕</small>"}</li>`).join("");
- let ul=li; while(ul.split("<li>").length-1<12&&L.length<12)ul+=li;
- $("thx-track").innerHTML=`<ul>${ul}</ul><ul aria-hidden="true">${ul}</ul>`;
- $("thx-track").style.setProperty("--thx-s",Math.max(25,(ul.split("<li>").length-1)*4)+"s");
+ const ul=`<ul>${L.map(x=>`<li>${esc(x.n.trim().slice(0,40))}</li>`).join("")}</ul>`, tr=$("thx-track");
+ tr.innerHTML=ul+ul.replace("<ul>",'<ul aria-hidden="true">');
  $("thx").hidden=false;
+ const fit=()=>{const run=$("thx").querySelector(".thx-run")||tr.parentElement,u=tr.querySelectorAll("ul");
+  u.forEach(e=>e.style.paddingRight="");const w=u[0].scrollWidth,lisa=Math.max(0,run.clientWidth-w);
+  u.forEach(e=>e.style.paddingRight=lisa+"px");tr.style.setProperty("--thx-s",Math.max(12,(w+lisa)/65).toFixed(1)+"s")};
+ fit();if(document.fonts)document.fonts.ready.then(fit);
+ let ootel;addEventListener("resize",()=>{clearTimeout(ootel);ootel=setTimeout(fit,200)});
 }
 fetch("toetajad.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(thanks).catch(()=>thanks([]));
 trees();apply();
